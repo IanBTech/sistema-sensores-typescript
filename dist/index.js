@@ -44,7 +44,7 @@ const medicao1 = criarMedicao(1, sensorMotorA, 75, new Date());
 const medicao2 = criarMedicao(2, sensorMotorA, 95, new Date());
 const medicao3 = criarMedicao(3, sensorMotorA, 12, new Date());
 const medicao4 = criarMedicao(4, sensorMotorA, 27, new Date());
-const medicao5 = criarMedicao(5, sensorMotorA, 42, new Date());
+const medicao5 = criarMedicao(5, sensorMotorA, 250, new Date());
 console.log("=== MEDIÇÃO 1 ===");
 console.log(exibirMedicao(medicao1));
 console.log("=== MEDIÇÃO 2 ===");
@@ -55,4 +55,13 @@ console.log("=== MEDIÇÃO 4 ===");
 console.log(exibirMedicao(medicao4));
 console.log("=== MEDIÇÃO 5 ===");
 console.log(exibirMedicao(medicao5));
+function listarAlertas(medicoes) {
+    return medicoes.filter((m) => m.status === "alerta" || m.status === "critico");
+}
+function listarPorSensor(medicoes, sensor) {
+    return medicoes.filter((m) => m.sensor.id === sensor.id);
+}
+console.log("=== ALERTAS ===");
+const alertas = listarAlertas([medicao1, medicao2, medicao3, medicao4, medicao5]);
+alertas.forEach((m) => console.log(exibirMedicao(m)));
 export {};
